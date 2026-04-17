@@ -1,0 +1,75 @@
+
+        body {
+            background-color: #000;
+            /* Removed overflow:hidden from here so we can scroll down to Our Services section */
+        }
+
+        /* Top gradient to ensure navbar readability */
+        .nav-overlay {
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.3) 60%, transparent 100%);
+        }
+
+        /* Smooth Vertical Sliding Animation for Portfolio */
+        .scrolling-wrapper {
+            display: flex;
+            flex-direction: column;
+            will-change: transform;
+        }
+
+        /* Different speeds for that off-sync masonry effect */
+        .scroll-normal {
+            animation: scrollUp 35s linear infinite;
+        }
+
+        .scroll-fast {
+            animation: scrollUp 25s linear infinite;
+        }
+
+        .scroll-slow {
+            animation: scrollUp 45s linear infinite;
+        }
+
+        @keyframes scrollUp {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(-50%);
+            }
+
+            /* Scrolls exactly halfway since the content is duplicated to loop perfectly */
+        }
+
+        /* User requested colors */
+        
+        /* Navbar Background and Text Color */
+        header:not(#main-header), #main-header.scrolled-nav, #footer {
+            background-color: #3a3822 !important;
+            background-image: none !important;
+        }
+
+        header *, #main-header * {
+            color: #e6e2b5 !important;
+        }
+
+        /* Headings Color */
+        h1, h2, h3, h4, h5, h6 {
+            color: #837f4c !important;
+        }
+
+        /* Paragraphs Color */
+        p {
+            color: #858267 !important;
+        }
+
+        /* Fix Navbar Height Issue caused by large logo image stretching the container */
+        header a.shrink-0, #main-header a.shrink-0 {
+            width: auto !important;
+        }
+
+        header a.shrink-0 img, #main-header a.shrink-0 img {
+            max-height: 48px !important;
+            width: auto !important;
+        }
+   

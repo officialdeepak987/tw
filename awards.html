@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Twins Sparkle</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Fancybox CSS for Image Galleries -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
+
+    <link rel="stylesheet" href="./assest/css/style.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/assest/js/script.js"></script>
+
+
+</head>
+
+<body class="font-sans antialiased text-white m-0 p-0 bg-white">
+
+    <!-- Navbar Container -->
+    <header class="w-full fixed top-0 left-0 z-50 bg-black pb-4 border-b border-gray-900 shadow-md">
+        <div class="max-w-7xl mx-auto px-5 md:px-10 lg:px-16 py-4 md:py-5 flex items-start md:items-center justify-between w-full">
+
+            <!-- Logo Section -->
+            <a href="./index.html" class="shrink-0 hover:opacity-90 transition-opacity drop-shadow-lg w-32 md:w-48 lg:w-56">
+                <!-- Replace 'your-client-logo.png' with the actual path to your logo -->
+                <img src="./assest/logo/white_logo.png" alt="Studio Sabi Logo" class="w-full h-auto object-contain" />
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav
+                class="hidden flex-1 lg:flex items-center justify-end mr-6 lg:mr-10 space-x-6 xl:space-x-8 text-[14px] xl:text-[15px] font-semibold tracking-wide drop-shadow-md">
+                <a href="./index.html" class="text-brand-red hover:text-red-500 transition-colors">Home</a>
+                <a href="./about.html" class="text-white hover:text-gray-300 transition-colors">About Us</a>
+
+                <!-- Portfolio Dropdown -->
+                <div class="relative group">
+                    <button
+                        class="text-white hover:text-gray-300 transition-colors flex items-center gap-1 font-semibold">
+                        Portfolio
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <!-- Dropdown body -->
+                    <div
+                        class="absolute top-full left-0 mt-2 w-48 bg-black border border-gray-800 rounded-md shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50">
+                        <div class="py-2">
+                            <a href="./wedding.html"
+                                class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-gray-900 transition-colors">Wedding</a>
+                            <a href="./pre-wedding.html"
+                                class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-gray-900 transition-colors">Pre
+                                Wedding</a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="./awards.html" class="text-white hover:text-gray-300 transition-colors">Awards</a>
+                <a href="./films.html" class="text-white hover:text-gray-300 transition-colors">Films</a>
+            </nav>
+
+            <!-- Search Icon & Mobile Hamburger Menu -->
+            <div class="flex items-center shrink-0 mt-1 md:mt-0 drop-shadow-md">
+                <!-- Search -->
+                <button aria-label="Search" class="hidden md:block text-white hover:text-gray-300 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+                        stroke="currentColor" class="w-5 h-5 md:w-6 md:h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                    </svg>
+                </button>
+
+                <!-- Hamburger Menu Toggle Button -->
+                <button onclick="toggleMenu()" class="lg:hidden text-white ml-5 hover:text-gray-300" aria-label="Menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                        stroke="currentColor" class="w-7 h-7 sm:w-8 sm:h-8">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Sidebar Menu -->
+        <div id="mobileMenuOverlay"
+            class="fixed inset-0 bg-black/60 z-[60] hidden opacity-0 transition-opacity duration-300"
+            onclick="toggleMenu()"></div>
+
+        <div id="mobileMenu"
+            class="fixed inset-y-0 right-0 w-64 md:w-80 bg-black border-l border-gray-900 z-[70] transform translate-x-full transition-transform duration-300 shadow-2xl flex flex-col">
+            <div class="p-5 flex justify-end">
+                <!-- Close Button -->
+                <button onclick="toggleMenu()" class="text-gray-400 hover:text-white transition-colors"
+                    aria-label="Close Menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                        stroke="currentColor" class="w-8 h-8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto px-6 pb-6">
+                <!-- Mobile Navigation Links -->
+                <nav class="flex flex-col space-y-5 text-lg font-medium tracking-wide">
+                    <a href="./index.html" class="text-brand-red hover:text-red-500 transition-colors">Home</a>
+                    <a href="./about.html" class="text-white hover:text-gray-300 transition-colors">About Us</a>
+
+                    <!-- Mobile Dropdown Alternative (Accordion) -->
+                    <div>
+                        <button onclick="toggleMobileDropdown()"
+                            class="w-full flex justify-between items-center text-white hover:text-gray-300 transition-colors">
+                            Portfolio
+                            <svg id="mobileDropdownIcon" xmlns="http://www.w3.org/2000/svg"
+                                class="h-5 w-5 transition-transform duration-300" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div id="mobileDropdownMenu"
+                            class="hidden flex-col pl-4 mt-3 space-y-3 border-l-2 border-gray-800 border-solid py-1">
+                            <a href="./wedding.html"
+                                class="text-gray-400 hover:text-white transition-colors block text-base">Wedding</a>
+                            <a href="./pre-wedding.html" class="text-gray-400 hover:text-white transition-colors block text-base">Pre
+                                Wedding</a>
+                        </div>
+                    </div>
+
+                    <a href="./awards.html" class="text-white hover:text-gray-300 transition-colors">Awards</a>
+                    <a href="./films.html" class="text-white hover:text-gray-300 transition-colors">Films</a>
+                </nav>
+            </div>
+        </div>
+
+        <script>
+            function toggleMenu() {
+                const menu = document.getElementById('mobileMenu');
+                const overlay = document.getElementById('mobileMenuOverlay');
+
+                if (menu.classList.contains('translate-x-full')) {
+                    // Open menu
+                    menu.classList.remove('translate-x-full');
+                    overlay.classList.remove('hidden');
+                    setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+                } else {
+                    // Close menu
+                    menu.classList.add('translate-x-full');
+                    overlay.classList.add('opacity-0');
+                    setTimeout(() => overlay.classList.add('hidden'), 300); // Wait for transition
+                }
+            }
+
+            function toggleMobileDropdown() {
+                const dropdown = document.getElementById('mobileDropdownMenu');
+                const icon = document.getElementById('mobileDropdownIcon');
+
+                if (dropdown.classList.contains('hidden')) {
+                    dropdown.classList.remove('hidden');
+                    dropdown.classList.add('flex');
+                    icon.classList.add('rotate-180');
+                } else {
+                    dropdown.classList.add('hidden');
+                    dropdown.classList.remove('flex');
+                    icon.classList.remove('rotate-180');
+                }
+            }
+        </script>
+    </header>
+
+    <!-- Main Content Section -->
+    <main class="w-full pt-32 bg-white text-black min-h-screen pb-16">
+        
+        <!-- SECTION 1: Page Header -->
+        <section class="max-w-7xl mx-auto px-5 md:px-10 lg:px-16 py-12 md:py-20 text-center">
+            <h4 class="text-sm tracking-widest text-[#837f4c] uppercase mb-3 font-semibold">Our Achievements</h4>
+            <h1 class="text-4xl md:text-5xl lg:text-7xl font-serif font-bold text-gray-900 mb-6 tracking-wide drop-shadow-sm">
+                Awards & <span class="text-[#837f4c]">Recognition</span>
+            </h1>
+            <p class="text-gray-600 max-w-2xl mx-auto text-base md:text-lg leading-relaxed font-sans">
+                Every award we receive is a testament to the beautiful couples who trust us with their most precious moments. Here is a glimpse of the accolades that continue to inspire our journey.
+            </p>
+        </section>
+
+        <!-- SECTION 2: Feature Award 1 (Image Left, Text Right) -->
+        <section class="max-w-7xl mx-auto px-5 md:px-10 lg:px-16 py-12 lg:py-20 flex flex-col md:flex-row items-center gap-10 lg:gap-16">
+            <div class="w-full md:w-1/2 relative group">
+                <div class="absolute inset-0 bg-[#3a3822] translate-x-[-16px] translate-y-4 rounded-md -z-10 transition-transform duration-500 group-hover:translate-x-[-24px] group-hover:translate-y-6"></div>
+                <!-- Using one of your existing unspash wedding photos -->
+                <img src="https://image.wedmegood.com/resized/800X/uploads/member/796911/1756966349_8D6A5186.jpg" alt="Award Winning Shot" class="w-full h-[350px] md:h-[450px] object-cover rounded-md shadow-xl" />
+            </div>
+            <div class="w-full md:w-1/2 flex flex-col text-center md:text-left">
+                <div class="w-16 h-1 bg-[#837f4c] mb-6 mx-auto md:mx-0"></div>
+                <h2 class="text-2xl md:text-4xl font-serif font-bold text-gray-900 mb-4">Best Wedding Photographer<br><span class="text-[#837f4c] text-xl md:text-2xl mt-1 block">WedMeGood</span></h2>
+                <h3 class="text-lg text-gray-500 font-medium mb-4">2024 • Excellence Award</h3>
+                <p class="text-gray-600 leading-relaxed font-sans text-[15px] md:text-base mb-6">
+                    We were honored to be selected as one of the top premium wedding photographers on WedMeGood. This recognition highlights our commitment to delivering breathtaking visual stories for couples across Delhi NCR, Patna, and Bihar.
+                </p>
+                <div class="flex items-center gap-4 justify-center md:justify-start">
+                    <span class="px-5 py-2 bg-[#fbf9f6] rounded-full text-sm font-semibold text-[#837f4c] border border-gray-200">#WedMeGood2024</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Feature Award 2 (Text Left, Image Right) -->
+        <section class="w-full bg-[#fbf9f6] py-16 lg:py-24 mt-12">
+            <div class="max-w-7xl mx-auto px-5 md:px-10 lg:px-16 flex flex-col-reverse md:flex-row items-center gap-10 lg:gap-16">
+                <div class="w-full md:w-1/2 flex flex-col text-center md:text-left">
+                    <div class="w-16 h-1 bg-[#837f4c] mb-6 mx-auto md:mx-0"></div>
+                    <h2 class="text-2xl md:text-4xl font-serif font-bold text-gray-900 mb-4">Fearless Photographers<br><span class="text-[#837f4c] text-xl md:text-2xl mt-1 block">Collection</span></h2>
+                    <h3 class="text-lg text-gray-500 font-medium mb-4">2023 • Best Emotional Portrait</h3>
+                    <p class="text-gray-600 leading-relaxed font-sans text-[15px] md:text-base mb-6">
+                        Recognized globally, this award celebrates those raw, unposed, and fearlessly emotional moments. We pride ourselves in capturing tears of joy and genuine laughter that define the soul of a wedding.
+                    </p>
+                    <div class="flex items-center gap-4 justify-center md:justify-start">
+                        <span class="px-5 py-2 bg-white rounded-full text-sm font-semibold text-[#837f4c] border border-gray-200 shadow-sm">#FearlessAwards</span>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 relative group">
+                    <div class="absolute inset-0 bg-[#e6e2b5] translate-x-4 translate-y-[-16px] rounded-md -z-10 transition-transform duration-500 group-hover:translate-x-6 group-hover:translate-y-[-24px]"></div>
+                    <img src="https://image.wedmegood.com/resized/800X/uploads/member/796911/1750277247_8D6A6777.JPG" alt="Fearless Award Image" class="w-full h-[350px] md:h-[450px] object-cover rounded-md shadow-xl" />
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Grid of Additional Mentions -->
+        <section class="max-w-7xl mx-auto px-5 md:px-10 lg:px-16 py-20 text-center border-b border-gray-100 mt-6 lg:mt-10">
+            <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 mb-12">More Milestones</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                <!-- Grid Item 1 -->
+                <div class="bg-gray-50 bg-opacity-50 p-8 rounded-lg shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-14 h-14 bg-white rounded-full shadow-sm flex items-center justify-center mx-auto mb-5 text-[#837f4c]">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2l2.5 6h6.5l-5 4.5 2 6-5.5-4-5.5 4 2-6-5-4.5h6.5z" clip-rule="evenodd"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 font-serif">Top 10 in Bihar</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Voted top wedding studio for cinematic excellence in regional weddings.</p>
+                </div>
+                <!-- Grid Item 2 -->
+                <div class="bg-gray-50 bg-opacity-50 p-8 rounded-lg shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-14 h-14 bg-white rounded-full shadow-sm flex items-center justify-center mx-auto mb-5 text-[#837f4c]">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 font-serif">Canon India</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Featured in Canon's professional gallery for outstanding light and color grading.</p>
+                </div>
+                <!-- Grid Item 3 -->
+                <div class="bg-gray-50 bg-opacity-50 p-8 rounded-lg shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-14 h-14 bg-white rounded-full shadow-sm flex items-center justify-center mx-auto mb-5 text-[#837f4c]">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 font-serif">Couples' Choice</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Consistently five-star rated by over 200 amazing couples across India.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: CTA / Gratitude Banner -->
+        <section class="w-full relative py-20 lg:py-32 flex items-center justify-center overflow-hidden bg-black text-white mt-12 md:mt-24 mb-0">
+            <!-- Background Image overlay -->
+            <div class="absolute inset-0 opacity-40">
+                <img src="https://image.wedmegood.com/resized/1000X/uploads/member/796911/1750276866_8D6A2968.JPG" class="w-full h-full object-cover" alt="Background Texture">
+                <div class="absolute inset-0 bg-black/60"></div>
+            </div>
+            
+            <div class="relative z-10 max-w-4xl mx-auto px-5 text-center">
+                <h4 class="text-[#e6e2b5] tracking-widest text-sm uppercase mb-4 font-semibold">Thank You</h4>
+                <h2 class="text-3xl md:text-5xl lg:text-6xl font-serif font-bold mb-6 leading-tight drop-shadow-md">Our Biggest Award is Your Smile</h2>
+                <p class="text-gray-300 text-base md:text-xl font-sans mb-10 max-w-2xl mx-auto font-light leading-relaxed drop-shadow-md">
+                    While we cherish these accolades, capturing authentic joy and creating timeless memories for you remains our greatest achievement.
+                </p>
+                <a href="/about.html" class="inline-block px-8 py-3.5 bg-[#3a3822] hover:bg-[#837f4c] text-white transition-all shadow-lg rounded-sm font-semibold tracking-wide text-sm md:text-base border border-[#837f4c] hover:border-white hover:scale-105 duration-300">
+                    KNOW MORE ABOUT US
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="w-full bg-black text-gray-400 py-12 border-t border-gray-900 text-[14px]">
+        <div class="max-w-7xl mx-auto px-5 md:px-10 lg:px-16 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 w-full">
+            <!-- Column 1: Logo and Contact Info -->
+            <div class="flex flex-col items-center md:items-start gap-4">
+                <a href="./index.html" class="shrink-0 hover:opacity-90 transition-opacity drop-shadow-lg w-32 md:w-48 lg:w-56">
+                    <img src="./assest/logo/white_logo.png" alt="Studio Sabi Logo"
+                        class="w-full h-auto object-contain" />
+                </a>
+                <p class="text-center md:text-left mt-2 text-sm">
+                    Capturing your timeless moments.
+                </p>
+                <div class="flex flex-col gap-2 mt-4 text-center md:text-left">
+                    <a href="tel:+919876543210" class="hover:text-white transition-colors">+91 98765 43210</a>
+                    <a href="mailto:info@twinssparkle.com"
+                        class="hover:text-white transition-colors">info@twinssparkle.com</a>
+                </div>
+            </div>
+
+            <!-- Column 2: Our Links -->
+            <div class="flex flex-col items-center md:items-start">
+                <h3
+                    class="text-white text-lg font-semibold mb-5 font-serif border-b border-gray-800 pb-2 w-full max-w-[200px] text-center md:text-left">
+                    Our Links</h3>
+                <nav class="flex flex-col space-y-3 font-medium items-center md:items-start">
+                    <a href="./index.html" class="hover:text-white transition-colors">Home</a>
+                    <a href="./about.html" class="hover:text-white transition-colors">About Us</a>
+                    <a href="#" class="hover:text-white transition-colors">Portfolio</a>
+                    <a href="./awards.html" class="hover:text-white transition-colors">Awards</a>
+                    <a href="./films.html" class="hover:text-white transition-colors">Films</a>
+                    <a href="#" class="hover:text-white transition-colors">Blog</a>
+                </nav>
+            </div>
+
+            <!-- Column 3: Helpful Links -->
+            <div class="flex flex-col items-center md:items-start">
+                <h3
+                    class="text-white text-lg font-semibold mb-5 font-serif border-b border-gray-800 pb-2 w-full max-w-[200px] text-center md:text-left">
+                    Helpful Links</h3>
+                <nav class="flex flex-col space-y-3 font-medium items-center md:items-start">
+                    <a href="#" class="hover:text-white transition-colors">Refund Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms & Conditions</a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Copyright section -->
+        <div
+            class="max-w-7xl mx-auto px-5 md:px-10 lg:px-16 mt-12 pt-6 border-t border-gray-900 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left w-full">
+            <p>&copy; 2026 Twins Sparkle. All rights reserved.</p>
+            <p>Designed by <a href="https://wavetechify.in" target="_blank"
+                    class="text-white hover:text-[#e60023] font-medium transition cursor-pointer tracking-wider">wavetechify.in</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Fancybox JS Initialization -->
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+    <script>
+        // Initialize Fancybox when the DOM is ready
+        document.addEventListener("DOMContentLoaded", () => {
+            Fancybox.bind('[data-fancybox]', {
+                // Fancybox options
+                Carousel: {
+                    infinite: true
+                },
+                Images: {
+                    zoom: true
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
